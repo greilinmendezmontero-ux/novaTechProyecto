@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  catalogo.xsd — Esquema XML (XSD 1.0) que valida datos.xml
+  Reglas principales:
+   - <catalogo> contiene entre 6 y 100 <producto>.
+   - Cada producto tiene un id único con formato P000 (xs:ID + patrón).
+   - categoria, estado de disponibilidad y destacado usan listas cerradas (enumeraciones).
+   - precio es decimal >= 0 con 2 decimales y moneda de 3 letras (ISO 4217).
+   - calificacion es decimal entre 0 y 5.
+   - especificaciones contiene de 1 a 10 <spec> con atributo nombre obligatorio.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <!-- ========== Tipos simples reutilizables ========== -->
+
+  <xs:simpleType name="tipoId">
+    <xs:restriction base="xs:ID">
+      <xs:pattern value="P[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoCategoria">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="hardware"/>
+      <xs:enumeration value="cloud"/>
+      <xs:enumeration value="redes"/>
+      <xs:enumeration value="dispositivos"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoSiNo">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="si"/>
+      <xs:enumeration value="no"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoEstado">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="en-stock"/>
+      <xs:enumeration value="pocas-unidades"/>
+      <xs:enumeration value="bajo-pedido"/>
+      <xs:enumeration value="agotado"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoPrecio">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoMoneda">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoCalificacion">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="5"/>
+      <xs:fractionDigits value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="textoNoVacio">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ========== Elemento raíz ========== -->
+
+  <xs:element name="catalogo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="producto" type="tipoProducto" minOccurs="6" maxOccurs="100"/>
+      </xs:sequence>
+      <xs:attribute name="empresa" type="textoNoVacio" use="required"/>
+      <xs:attribute name="actualizado" type="xs:date" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ========== Tipo complejo: producto ========== -->
+
+  <xs:complexType name="tipoProducto">
+    <xs:sequence>
+      <xs:element name="nombre" type="textoNoVacio"/>
+      <xs:element name="marca" type="textoNoVacio"/>
+      <xs:element name="descripcion" type="textoNoVacio"/>
+      <xs:element name="precio">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="tipoPrecio">
+              <xs:attribute name="moneda" type="tipoMoneda" use="required"/>
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="especificaciones">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="spec" minOccurs="1" maxOccurs="10">
+              <xs:complexType>
+                <xs:simpleContent>
+                  <xs:extension base="textoNoVacio">
+                    <xs:attribute name="nombre" type="textoNoVacio" use="required"/>
+                  </xs:extension>
+                </xs:simpleContent>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="disponibilidad">
+        <xs:complexType>
+          <xs:attribute name="estado" type="tipoEstado" use="required"/>
+          <xs:attribute name="unidades" type="xs:nonNegativeInteger" use="required"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="calificacion" type="tipoCalificacion"/>
+      <xs:element name="garantia">
+        <xs:complexType>
+          <xs:attribute name="meses" type="xs:nonNegativeInteger" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="id" type="tipoId" use="required"/>
+    <xs:attribute name="categoria" type="tipoCategoria" use="required"/>
+    <xs:attribute name="destacado" type="tipoSiNo" default="no"/>
+  </xs:complexType>
+
+</xs:schema>

@@ -1,270 +1,173 @@
-/**
- * contact.js — Validación accesible del formulario de contacto
- * NexusTech Hardware & Cloud
- *
- *  - Usa la API de validación de restricciones HTML5 (required, type, pattern,
- *    minlength...) y la complementa con mensajes personalizados en español.
- *  - Marca cada campo con aria-invalid y enlaza el error con aria-describedby.
- *  - Valida al salir de cada campo y en vivo una vez que el campo se ha tocado.
- *  - Al enviar con errores muestra un resumen enlazado y mueve el foco a él.
- *  - Simula el envío (estado de carga + mensaje de éxito), sin backend.
- */
+/* ==========================================================================
+   contact.js — Validación del formulario de contacto
+   Combina:
+     - Validación nativa HTML5 (required, type="email", pattern, minlength...)
+       consultada mediante la Constraint Validation API (validity).
+     - Mensajes personalizados en español, mostrados junto a cada campo y
+       enlazados con aria-describedby + aria-invalid para lectores de pantalla.
+     - Resumen de errores (role="alert") y mensaje de éxito (role="status").
+   GitHub Pages es un hosting estático (no ejecuta PHP ni backend), por eso el
+   envío se simula. Si deseas recibir correos reales, consulta el README
+   (sección "Envío real con Formspree").
+   ========================================================================== */
 (function () {
   'use strict';
 
-  var form = document.getElementById('contact-form');
+  const form = document.getElementById('form-contacto');
   if (!form) return;
 
-  // Con JavaScript activo tomamos el control de los mensajes
+  const feedback = document.getElementById('form-feedback');
+  const btnEnviar = form.querySelector('button[type="submit"]');
+  const mensaje = document.getElementById('mensaje');
+  const contador = document.getElementById('contador-mensaje');
+
+  // Desactivamos las burbujas nativas para mostrar mensajes propios y coherentes
   form.setAttribute('novalidate', '');
 
-  var summary = document.getElementById('form-summary');
-  var success = document.getElementById('form-success');
-  var submitBtn = form.querySelector('[type="submit"]');
-  var submitLabel = submitBtn ? submitBtn.querySelector('.btn__label') : null;
-  var messageField = document.getElementById('mensaje');
-  var counter = document.getElementById('mensaje-counter');
-
-  var LABELS = {
-    nombre: 'Nombre completo',
-    email: 'Correo electrónico',
-    telefono: 'Teléfono',
-    empresa: 'Empresa',
-    asunto: 'Asunto',
-    interes: 'Área de interés',
-    mensaje: 'Mensaje',
-    privacidad: 'Política de privacidad'
+  // Mensajes personalizados por campo y tipo de error
+  const MENSAJES = {
+    nombre: {
+      valueMissing: 'Escribe tu nombre completo.',
+      tooShort: 'El nombre debe tener al menos 3 caracteres.',
+      patternMismatch: 'Usa solo letras y espacios.',
+    },
+    email: {
+      valueMissing: 'Necesitamos tu correo para responderte.',
+      typeMismatch: 'Escribe un correo válido, por ejemplo nombre@dominio.com.',
+      patternMismatch: 'Escribe un correo válido, por ejemplo nombre@dominio.com.',
+    },
+    telefono: {
+      patternMismatch: 'Usa entre 7 y 15 dígitos (puede empezar con +).',
+    },
+    asunto: {
+      valueMissing: 'Selecciona el motivo de tu consulta.',
+    },
+    preferencia: {
+      valueMissing: 'Indica cómo prefieres que te contactemos.',
+    },
+    mensaje: {
+      valueMissing: 'Escribe tu mensaje.',
+      tooShort: 'El mensaje debe tener al menos 20 caracteres.',
+      tooLong: 'El mensaje no puede superar los 500 caracteres.',
+    },
+    privacidad: {
+      valueMissing: 'Debes aceptar la política de privacidad para continuar.',
+    },
   };
 
-  /** Devuelve el mensaje de error de un campo o '' si es válido. */
-  function getErrorMessage(field) {
-    var v = field.validity;
-    var value = (field.value || '').trim();
-
-    // Grupo de radio buttons: se valida a través de su primer elemento
-    if (field.type === 'radio') {
-      var group = form.querySelectorAll('input[name="' + field.name + '"]');
-      var checked = Array.prototype.some.call(group, function (r) { return r.checked; });
-      return checked ? '' : 'Selecciona una opción.';
-    }
-
-    if (field.type === 'checkbox' && field.required && !field.checked) {
-      return 'Debes aceptar la política de privacidad para continuar.';
-    }
-
-    if (field.required && value === '') {
-      if (field.tagName === 'SELECT') return 'Selecciona una opción de la lista.';
-      return 'Este campo es obligatorio.';
-    }
-
-    if (value === '') return '';
-
-    if (field.name === 'nombre') {
-      if (value.length < 3) return 'Escribe al menos 3 caracteres.';
-      if (!/^[A-Za-zÀ-ÖØ-öø-ÿ' .-]+$/.test(value)) return 'Usa solo letras, espacios, apóstrofos o guiones.';
-    }
-
-    if (field.name === 'email') {
-      // Más estricto que type="email": exige dominio con punto
-      if (v.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-        return 'Introduce un correo válido, por ejemplo: nombre@empresa.com';
-      }
-    }
-
-    if (field.name === 'telefono' && (v.patternMismatch || value.replace(/\D/g, '').length < 7)) {
-      return 'Introduce un teléfono válido (7 a 15 dígitos; puede empezar por +).';
-    }
-
-    if (field.name === 'mensaje' && value.length < 20) {
-      return 'El mensaje debe tener al menos 20 caracteres (llevas ' + value.length + ').';
-    }
-
-    if (v.tooLong) return 'El texto supera el máximo permitido.';
-    if (v.patternMismatch) return 'El formato no es válido.';
-    if (!field.checkValidity()) return field.validationMessage || 'Revisa este campo.';
-    return '';
+  // Devuelve el mensaje de error de un campo (o '' si es válido)
+  function obtenerError(campo) {
+    const v = campo.validity;
+    const m = MENSAJES[campo.name] || {};
+    if (v.valid) return '';
+    if (v.valueMissing) return m.valueMissing || 'Este campo es obligatorio.';
+    if (v.typeMismatch) return m.typeMismatch || 'Formato no válido.';
+    if (v.patternMismatch) return m.patternMismatch || 'Formato no válido.';
+    if (v.tooShort) return m.tooShort || `Mínimo ${campo.minLength} caracteres.`;
+    if (v.tooLong) return m.tooLong || `Máximo ${campo.maxLength} caracteres.`;
+    return campo.validationMessage;
   }
 
-  function errorElementFor(field) {
-    return document.getElementById(field.name + '-error');
-  }
+  // Pinta el estado (válido / inválido) de un campo o grupo de radios
+  function validarCampo(campo) {
+    const contenedor = campo.closest('.field');
+    const errorEl = document.getElementById(`error-${campo.name}`);
+    const error = obtenerError(campo);
 
-  /** Muestra u oculta el error de un campo. Devuelve true si es válido. */
-  function validateField(field) {
-    var message = getErrorMessage(field);
-    var errorEl = errorElementFor(field);
-    var targets = field.type === 'radio'
-      ? form.querySelectorAll('input[name="' + field.name + '"]')
-      : [field];
+    // Para radios, se marca todo el grupo
+    const grupo = campo.type === 'radio' ? form.querySelectorAll(`[name="${campo.name}"]`) : [campo];
+    grupo.forEach((c) => c.setAttribute('aria-invalid', error ? 'true' : 'false'));
 
-    Array.prototype.forEach.call(targets, function (t) {
-      if (message) {
-        t.setAttribute('aria-invalid', 'true');
-        t.classList.remove('is-valid');
-      } else {
-        t.removeAttribute('aria-invalid');
-        if (t.type !== 'radio' && t.type !== 'checkbox' && t.value.trim() !== '') {
-          t.classList.add('is-valid');
-        } else {
-          t.classList.remove('is-valid');
-        }
-      }
-    });
-
-    if (field.type === 'radio') {
-      var fieldset = field.closest('fieldset');
-      if (fieldset) fieldset.setAttribute('aria-invalid', message ? 'true' : 'false');
+    if (errorEl) errorEl.textContent = error;
+    if (contenedor) {
+      contenedor.classList.toggle('is-invalid', Boolean(error));
+      contenedor.classList.toggle('is-valid', !error && campo.value.trim() !== '');
     }
-
-    if (errorEl) errorEl.textContent = message;
-    return !message;
+    return !error;
   }
 
-  function getFields() {
-    var seenRadio = {};
-    return Array.prototype.filter.call(form.elements, function (f) {
-      if (!f.name || f.type === 'submit' || f.type === 'reset' || f.disabled) return false;
-      if (f.type === 'radio') {
-        if (seenRadio[f.name]) return false;
-        seenRadio[f.name] = true;
-      }
+  // Campos únicos a validar (un representante por grupo de radios)
+  function camposAValidar() {
+    const vistos = new Set();
+    return Array.from(form.elements).filter((el) => {
+      if (!el.name || el.type === 'submit' || el.type === 'reset' || vistos.has(el.name)) return false;
+      vistos.add(el.name);
       return true;
     });
   }
 
-  /* --- Validación en vivo --- */
-  var touched = {};
+  function ocultarFeedback() {
+    feedback.className = 'form-feedback';
+    feedback.innerHTML = '';
+  }
 
-  form.addEventListener('focusout', function (e) {
-    var f = e.target;
-    if (!f.name || f.type === 'radio') return;
-    touched[f.name] = true;
-    validateField(f);
+  // Validación en tiempo real: al salir del campo y mientras se corrige
+  form.addEventListener('focusout', (e) => {
+    if (e.target.name) validarCampo(e.target);
+  });
+  form.addEventListener('input', (e) => {
+    const contenedor = e.target.closest('.field');
+    if (contenedor && contenedor.classList.contains('is-invalid')) validarCampo(e.target);
+  });
+  form.addEventListener('change', (e) => {
+    if (e.target.type === 'radio' || e.target.type === 'checkbox') validarCampo(e.target);
   });
 
-  form.addEventListener('input', function (e) {
-    var f = e.target;
-    if (f.name && touched[f.name]) validateField(f);
-  });
-
-  form.addEventListener('change', function (e) {
-    var f = e.target;
-    if (f.type === 'radio' || f.type === 'checkbox' || f.tagName === 'SELECT') {
-      touched[f.name] = true;
-      validateField(f);
-    }
-  });
-
-  /* --- Contador de caracteres --- */
-  function updateCounter() {
-    if (!messageField || !counter) return;
-    var max = Number(messageField.getAttribute('maxlength')) || 1000;
-    var len = messageField.value.length;
-    counter.textContent = len + ' / ' + max + ' caracteres';
-    counter.classList.toggle('is-near-limit', len > max * 0.9);
-  }
-  if (messageField) {
-    messageField.addEventListener('input', updateCounter);
-    updateCounter();
+  // Contador de caracteres del mensaje
+  if (mensaje && contador) {
+    const actualizarContador = () => {
+      contador.textContent = `${mensaje.value.length} / ${mensaje.maxLength}`;
+    };
+    mensaje.addEventListener('input', actualizarContador);
+    actualizarContador();
   }
 
-  /* --- Resumen de errores --- */
-  function showSummary(invalidFields) {
-    if (!summary) return;
-    summary.className = 'alert alert--error';
-    summary.innerHTML = '';
-    var wrap = document.createElement('div');
-    var title = document.createElement('strong');
-    title.className = 'alert__title';
-    title.textContent = invalidFields.length === 1
-      ? 'Hay 1 campo que necesita revisión:'
-      : 'Hay ' + invalidFields.length + ' campos que necesitan revisión:';
-    wrap.appendChild(title);
-    var list = document.createElement('ul');
-    invalidFields.forEach(function (f) {
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.href = '#' + f.id;
-      a.textContent = (LABELS[f.name] || f.name) + ': ' + getErrorMessage(f);
-      a.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        f.focus();
-      });
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-    wrap.appendChild(list);
-    summary.appendChild(wrap);
-    summary.hidden = false;
-    summary.focus();
-  }
-
-  function hideSummary() {
-    if (!summary) return;
-    summary.hidden = true;
-    summary.innerHTML = '';
-  }
-
-  /* --- Envío simulado --- */
-  function setLoading(loading) {
-    if (!submitBtn) return;
-    submitBtn.disabled = loading;
-    submitBtn.classList.toggle('is-loading', loading);
-    submitBtn.setAttribute('aria-busy', String(loading));
-    if (submitLabel) submitLabel.textContent = loading ? 'Enviando…' : 'Enviar mensaje';
-  }
-
-  form.addEventListener('submit', function (e) {
+  // Envío
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (success) success.hidden = true;
+    ocultarFeedback();
 
-    var fields = getFields();
-    var invalid = fields.filter(function (f) {
-      touched[f.name] = true;
-      return !validateField(f);
-    });
+    const invalidos = camposAValidar().filter((c) => !validarCampo(c));
 
-    if (invalid.length) {
-      showSummary(invalid);
+    if (invalidos.length) {
+      // Resumen de errores con enlaces a cada campo
+      feedback.className = 'form-feedback form-feedback--error is-visible';
+      feedback.setAttribute('role', 'alert');
+      feedback.innerHTML = `<strong>Revisa ${invalidos.length} campo(s) antes de enviar:</strong><ul>${
+        invalidos.map((c) => `<li><a href="#${c.id}">${obtenerError(c)}</a></li>`).join('')
+      }</ul>`;
+      invalidos[0].focus();
       return;
     }
 
-    hideSummary();
-    setLoading(true);
+    // Simulación de envío (GitHub Pages no tiene servidor)
+    btnEnviar.disabled = true;
+    btnEnviar.textContent = 'Enviando…';
 
-    var nombre = form.elements.nombre.value.trim().split(' ')[0];
+    setTimeout(() => {
+      const nombre = form.nombre.value.trim().split(' ')[0];
+      const ticket = `NT-${Date.now().toString().slice(-6)}`;
 
-    // Simulación de petición al servidor (1,5 s)
-    window.setTimeout(function () {
-      setLoading(false);
+      // Primero se limpia el formulario (el evento reset oculta el feedback)…
       form.reset();
+      btnEnviar.disabled = false;
+      btnEnviar.textContent = 'Enviar mensaje';
 
-      if (success) {
-        var ticket = 'NX-' + Date.now().toString(36).toUpperCase().slice(-6);
-        success.querySelector('[data-success-name]').textContent = nombre;
-        success.querySelector('[data-success-ticket]').textContent = ticket;
-        success.hidden = false;
-        success.focus();
-      }
-    }, 1500);
+      // …y después se muestra el mensaje de éxito
+      feedback.className = 'form-feedback form-feedback--success is-visible';
+      feedback.setAttribute('role', 'status');
+      feedback.innerHTML = `<strong>¡Gracias, ${nombre.replace(/[<>&"]/g, '')}!</strong> Recibimos tu mensaje.
+        Tu número de seguimiento es <code>${ticket}</code>. Te responderemos en menos de 24 horas hábiles.`;
+      feedback.focus();
+    }, 900);
   });
 
-  /* --- Limpiar estados al restablecer (botón «Borrar» o tras el envío) --- */
-  form.addEventListener('reset', function () {
-    hideSummary();
-    touched = {};
-    getFields().forEach(function (f) {
-      var targets = f.type === 'radio' ? form.querySelectorAll('input[name="' + f.name + '"]') : [f];
-      Array.prototype.forEach.call(targets, function (t) {
-        t.removeAttribute('aria-invalid');
-        t.classList.remove('is-valid');
-      });
-      var fieldset = f.closest('fieldset');
-      if (fieldset) fieldset.removeAttribute('aria-invalid');
-      var err = errorElementFor(f);
-      if (err) err.textContent = '';
-    });
-    // El navegador vacía los campos después del evento: actualizar en el siguiente ciclo
-    window.setTimeout(updateCounter, 0);
+  // Al limpiar el formulario se quitan los estados visuales
+  form.addEventListener('reset', () => {
+    ocultarFeedback();
+    form.querySelectorAll('.field').forEach((f) => f.classList.remove('is-valid', 'is-invalid'));
+    form.querySelectorAll('.error-msg').forEach((el) => { el.textContent = ''; });
+    form.querySelectorAll('[aria-invalid]').forEach((c) => c.removeAttribute('aria-invalid'));
+    setTimeout(() => { if (contador) contador.textContent = `0 / ${mensaje.maxLength}`; }, 0);
   });
 })();

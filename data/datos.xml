@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  datos.xml — Catálogo tecnológico de NovaTech Solutions
+  - Validado por: catalogo.xsd (atributo xsi:noNamespaceSchemaLocation)
+  - Transformado por: catalogo.xsl (desde js/catalog.js en catalog.html)
+  - Categorías permitidas: hardware | cloud | redes | dispositivos
+-->
+<catalogo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="catalogo.xsd"
+          empresa="NovaTech Solutions"
+          actualizado="2026-11-30">
+
+  <!-- ===================== HARDWARE ===================== -->
+  <producto id="P001" categoria="hardware" destacado="si">
+    <nombre>Workstation NovaPro X9</nombre>
+    <marca>NovaTech</marca>
+    <descripcion>Estación de trabajo para ingeniería, diseño 3D y entrenamiento de modelos de IA en local.</descripcion>
+    <precio moneda="USD">2499.00</precio>
+    <especificaciones>
+      <spec nombre="Procesador">16 núcleos / 32 hilos, 5.4 GHz</spec>
+      <spec nombre="Memoria">64 GB DDR5</spec>
+      <spec nombre="Almacenamiento">2 TB NVMe PCIe 4.0</spec>
+      <spec nombre="Gráficos">GPU dedicada 16 GB</spec>
+    </especificaciones>
+    <disponibilidad estado="en-stock" unidades="14"/>
+    <calificacion>4.8</calificacion>
+    <garantia meses="36"/>
+  </producto>
+
+  <producto id="P002" categoria="hardware" destacado="no">
+    <nombre>Servidor Rack NT-R2</nombre>
+    <marca>NovaTech</marca>
+    <descripcion>Servidor 2U para virtualización y bases de datos en pequeñas y medianas empresas.</descripcion>
+    <precio moneda="USD">4890.00</precio>
+    <especificaciones>
+      <spec nombre="Procesador">2 x 24 núcleos</spec>
+      <spec nombre="Memoria">256 GB ECC</spec>
+      <spec nombre="Almacenamiento">8 bahías hot-swap, RAID 10</spec>
+      <spec nombre="Fuente">Redundante 2 x 800 W</spec>
+    </especificaciones>
+    <disponibilidad estado="bajo-pedido" unidades="0"/>
+    <calificacion>4.6</calificacion>
+    <garantia meses="60"/>
+  </producto>
+
+  <!-- ===================== CLOUD ===================== -->
+  <producto id="P003" categoria="cloud" destacado="si">
+    <nombre>NovaCloud Hosting Pro</nombre>
+    <marca>NovaCloud</marca>
+    <descripcion>Plan de alojamiento en la nube con escalado automático, CDN global y certificados SSL incluidos.</descripcion>
+    <precio moneda="USD">49.90</precio>
+    <especificaciones>
+      <spec nombre="vCPU">4 vCPU escalables</spec>
+      <spec nombre="Memoria">8 GB RAM</spec>
+      <spec nombre="Disponibilidad">SLA 99.95 %</spec>
+      <spec nombre="Facturación">Mensual</spec>
+    </especificaciones>
+    <disponibilidad estado="en-stock" unidades="999"/>
+    <calificacion>4.7</calificacion>
+    <garantia meses="0"/>
+  </producto>
+
+  <producto id="P004" categoria="cloud" destacado="no">
+    <nombre>Backup Seguro 1 TB</nombre>
+    <marca>NovaCloud</marca>
+    <descripcion>Copias de seguridad cifradas y versionadas con restauración en un clic y retención de 90 días.</descripcion>
+    <precio moneda="USD">12.50</precio>
+    <especificaciones>
+      <spec nombre="Capacidad">1 TB</spec>
+      <spec nombre="Cifrado">AES-256 en reposo y en tránsito</spec>
+      <spec nombre="Retención">90 días de versiones</spec>
+    </especificaciones>
+    <disponibilidad estado="en-stock" unidades="999"/>
+    <calificacion>4.5</calificacion>
+    <garantia meses="0"/>
+  </producto>
+
+  <!-- ===================== REDES ===================== -->
+  <producto id="P005" categoria="redes" destacado="si">
+    <nombre>Router Wi-Fi 7 Mesh AX-900</nombre>
+    <marca>NetWave</marca>
+    <descripcion>Sistema mesh tribanda para hogares y oficinas con cobertura de hasta 600 m² y control parental.</descripcion>
+    <precio moneda="USD">379.00</precio>
+    <especificaciones>
+      <spec nombre="Estándar">Wi-Fi 7 (802.11be)</spec>
+      <spec nombre="Velocidad">Hasta 19 Gbps combinados</spec>
+      <spec nombre="Puertos">2 x 10 GbE + 3 x 2.5 GbE</spec>
+    </especificaciones>
+    <disponibilidad estado="pocas-unidades" unidades="3"/>
+    <calificacion>4.9</calificacion>
+    <garantia meses="24"/>
+  </producto>
+
+  <producto id="P006" categoria="redes" destacado="no">
+    <nombre>Switch Gestionable 24P PoE+</nombre>
+    <marca>NetWave</marca>
+    <descripcion>Switch capa 2+ con VLAN, QoS y alimentación PoE+ para cámaras, puntos de acceso y telefonía IP.</descripcion>
+    <precio moneda="USD">529.00</precio>
+    <especificaciones>
+      <spec nombre="Puertos">24 x 1 GbE PoE+ + 4 SFP+</spec>
+      <spec nombre="Presupuesto PoE">370 W</spec>
+      <spec nombre="Gestión">Web, CLI y SNMP v3</spec>
+    </especificaciones>
+    <disponibilidad estado="en-stock" unidades="9"/>
+    <calificacion>4.4</calificacion>
+    <garantia meses="60"/>
+  </producto>
+
+  <!-- ===================== DISPOSITIVOS ===================== -->
+  <producto id="P007" categoria="dispositivos" destacado="no">
+    <nombre>Laptop UltraSlim 14</nombre>
+    <marca>NovaTech</marca>
+    <descripcion>Portátil ligera de 1.1 kg con pantalla OLED, ideal para estudiantes y profesionales móviles.</descripcion>
+    <precio moneda="USD">1149.00</precio>
+    <especificaciones>
+      <spec nombre="Pantalla">14" OLED 2.8K 120 Hz</spec>
+      <spec nombre="Memoria">16 GB LPDDR5X</spec>
+      <spec nombre="Batería">Hasta 18 horas</spec>
+    </especificaciones>
+    <disponibilidad estado="agotado" unidades="0"/>
+    <calificacion>4.6</calificacion>
+    <garantia meses="12"/>
+  </producto>
+
+  <producto id="P008" categoria="dispositivos" destacado="si">
+    <nombre>Smartwatch Pulse S3</nombre>
+    <marca>Pulse</marca>
+    <descripcion>Reloj inteligente con GPS de doble frecuencia, ECG y hasta 10 días de autonomía.</descripcion>
+    <precio moneda="USD">299.00</precio>
+    <especificaciones>
+      <spec nombre="Pantalla">AMOLED 1.43"</spec>
+      <spec nombre="Sensores">ECG, SpO2, frecuencia cardiaca</spec>
+      <spec nombre="Resistencia">5 ATM</spec>
+    </especificaciones>
+    <disponibilidad estado="en-stock" unidades="27"/>
+    <calificacion>4.3</calificacion>
+    <garantia meses="12"/>
+  </producto>
+
+</catalogo>
