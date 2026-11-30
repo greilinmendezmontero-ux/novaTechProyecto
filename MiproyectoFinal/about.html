@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conoce a NovaTech Solutions: misión, visión, equipo, metodología de trabajo e indicadores de servicio.">
+  <title>NovaTech Solutions | Nosotros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="NovaTech Solutions, ir al inicio">
+        <img class="brand__logo" src="img/favicon.svg" alt="" width="34" height="34">
+        <span>Nova<span class="text-gradient">Tech</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span>Menú</span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="index.html">Inicio</a></li>
+          <li><a class="main-nav__link" href="about.html" aria-current="page">Nosotros</a></li>
+          <li><a class="main-nav__link" href="catalog.html">Catálogo</a></li>
+          <li><a class="main-nav__link" href="contact.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ===================== CABECERA DE PÁGINA ===================== -->
+    <section class="page-hero" aria-labelledby="titulo-pagina">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li aria-current="page">Nosotros</li>
+          </ol>
+        </nav>
+        <span class="eyebrow">Sobre nosotros</span>
+        <h1 id="titulo-pagina">Ingeniería cercana, <span class="text-gradient">tecnología confiable</span></h1>
+        <p>
+          NovaTech Solutions es una organización tecnológica (proyecto académico) que integra hardware,
+          servicios en la nube, redes y dispositivos para pequeñas empresas, estudiantes y profesionales independientes.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== MISIÓN Y VISIÓN ===================== -->
+    <section class="section" aria-labelledby="mision-vision">
+      <div class="container with-aside">
+        <div>
+          <h2 id="mision-vision" class="visually-hidden">Misión y visión</h2>
+          <div class="card-grid card-grid--2">
+            <article class="card">
+              <span class="eyebrow">Misión</span>
+              <h3>Democratizar la tecnología</h3>
+              <p>Ofrecer soluciones tecnológicas accesibles, seguras y bien documentadas, acompañando a cada cliente desde la elección del equipo hasta su puesta en marcha.</p>
+            </article>
+            <article class="card">
+              <span class="eyebrow">Visión</span>
+              <h3>Referente regional en 2030</h3>
+              <p>Ser el aliado tecnológico de referencia en la región, reconocido por su soporte humano, su infraestructura cloud sostenible y su compromiso con la formación.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="aside-box" aria-labelledby="valores-titulo">
+          <h3 id="valores-titulo">Nuestros valores</h3>
+          <ul>
+            <li><strong>Transparencia:</strong> precios y especificaciones claras.</li>
+            <li><strong>Seguridad:</strong> cifrado y buenas prácticas por defecto.</li>
+            <li><strong>Accesibilidad:</strong> productos y web para todas las personas.</li>
+            <li><strong>Sostenibilidad:</strong> equipos eficientes y reciclaje responsable.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== ENFOQUE DE TRABAJO ===================== -->
+    <section class="section section--alt" aria-labelledby="enfoque-titulo">
+      <div class="container">
+        <header class="section__header">
+          <span class="eyebrow">Enfoque de trabajo</span>
+          <h2 id="enfoque-titulo">Cómo trabajamos</h2>
+        </header>
+        <ol class="tech-steps">
+          <li><strong>Diagnóstico.</strong> Analizamos las necesidades, el presupuesto y la infraestructura actual del cliente.</li>
+          <li><strong>Diseño e implementación.</strong> Proponemos la combinación de hardware, red y nube adecuada y la desplegamos.</li>
+          <li><strong>Soporte continuo.</strong> Monitorizamos, actualizamos y damos soporte 24/7 con métricas medibles.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== TABLA ACCESIBLE ===================== -->
+    <section class="section" aria-labelledby="tabla-titulo">
+      <div class="container">
+        <header class="section__header">
+          <span class="eyebrow">Indicadores</span>
+          <h2 id="tabla-titulo">Indicadores de servicio por línea de negocio</h2>
+          <p class="muted" id="tabla-descripcion">
+            La tabla resume, para cada línea de negocio, el número de productos en catálogo, el tiempo medio
+            de respuesta del soporte, la satisfacción de clientes y la garantía máxima ofrecida. Datos de 2026.
+          </p>
+        </header>
+
+        <!-- role="region" + tabindex permiten desplazar la tabla con el teclado en móviles -->
+        <div class="table-wrapper" role="region" aria-labelledby="tabla-caption" tabindex="0">
+          <table class="data-table" aria-describedby="tabla-descripcion">
+            <caption id="tabla-caption">
+              Indicadores de servicio de NovaTech Solutions (2026)
+              <span>Desplázate horizontalmente en pantallas pequeñas para ver todas las columnas.</span>
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Línea de negocio</th>
+                <th scope="col">Productos en catálogo</th>
+                <th scope="col">Respuesta de soporte</th>
+                <th scope="col">Satisfacción</th>
+                <th scope="col">Garantía máxima</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Hardware</th>
+                <td class="num">2</td>
+                <td>&lt; 4 horas</td>
+                <td class="num"><abbr title="sobre 5 puntos">4,7 / 5</abbr></td>
+                <td>60 meses</td>
+              </tr>
+              <tr>
+                <th scope="row">Soluciones cloud</th>
+                <td class="num">2</td>
+                <td>&lt; 15 minutos</td>
+                <td class="num"><abbr title="sobre 5 puntos">4,6 / 5</abbr></td>
+                <td>SLA 99,95&nbsp;%</td>
+              </tr>
+              <tr>
+                <th scope="row">Redes</th>
+                <td class="num">2</td>
+                <td>&lt; 2 horas</td>
+                <td class="num"><abbr title="sobre 5 puntos">4,7 / 5</abbr></td>
+                <td>60 meses</td>
+              </tr>
+              <tr>
+                <th scope="row">Dispositivos</th>
+                <td class="num">2</td>
+                <td>&lt; 8 horas</td>
+                <td class="num"><abbr title="sobre 5 puntos">4,5 / 5</abbr></td>
+                <td>12 meses</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Total / promedio</th>
+                <td class="num">8</td>
+                <td>&lt; 4 horas (promedio)</td>
+                <td class="num">4,6 / 5</td>
+                <td>—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EQUIPO ===================== -->
+    <section class="section section--alt" aria-labelledby="equipo-titulo">
+      <div class="container">
+        <header class="section__header">
+          <span class="eyebrow">Equipo</span>
+          <h2 id="equipo-titulo">Las personas detrás del proyecto</h2>
+          <p class="muted">Perfiles de ejemplo del equipo de trabajo (sustitúyelos por los integrantes reales).</p>
+        </header>
+        <div class="card-grid card-grid--4">
+          <article class="card team-card">
+            <div class="avatar" aria-hidden="true">AP</div>
+            <h3>Autor del proyecto</h3>
+            <p class="team-card__role">Desarrollo front-end</p>
+            <p>HTML5 semántico, CSS responsive y accesibilidad.</p>
+          </article>
+          <article class="card team-card">
+            <div class="avatar" aria-hidden="true">LM</div>
+            <h3>Laura Méndez</h3>
+            <p class="team-card__role">Arquitectura cloud</p>
+            <p>Diseño de soluciones escalables y copias de seguridad.</p>
+          </article>
+          <article class="card team-card">
+            <div class="avatar" aria-hidden="true">DR</div>
+            <h3>Diego Rojas</h3>
+            <p class="team-card__role">Redes y seguridad</p>
+            <p>Infraestructura Wi-Fi, VLAN y seguridad perimetral.</p>
+          </article>
+          <article class="card team-card">
+            <div class="avatar" aria-hidden="true">SC</div>
+            <h3>Sofía Castro</h3>
+            <p class="team-card__role">Datos y XML</p>
+            <p>Modelado de datos XML, esquemas XSD y transformaciones XSLT.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <section aria-labelledby="footer-marca">
+          <h2 id="footer-marca">NovaTech Solutions</h2>
+          <p>Proyecto académico de desarrollo web: HTML5 semántico, CSS3 responsive y catálogo dinámico con XML, XSD y XSLT.</p>
+        </section>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav">Páginas</h2>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">Nosotros</a></li>
+            <li><a href="catalog.html">Catálogo</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="footer-datos">
+          <h2 id="footer-datos">Datos abiertos</h2>
+          <ul>
+            <li><a href="data/datos.xml">datos.xml</a></li>
+            <li><a href="data/catalogo.xsd">catalogo.xsd</a></li>
+            <li><a href="data/catalogo.xsl">catalogo.xsl</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="site-footer__bottom">&copy; <span data-year>2026</span> NovaTech Solutions · Proyecto académico.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
